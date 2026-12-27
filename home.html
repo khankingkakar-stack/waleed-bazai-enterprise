@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Waleed Khan Bazai Enterprise — Web Platforms, Accounting &amp; Apps Quetta</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root { --bg:#04060b; --top:#141c2e; --card:rgba(13,17,27,0.92); --c2:#090c13; --ink:#f8fafc; --mut:#94a3b8; --bd:rgba(255,255,255,0.1); --lamp:#f59e0b; --soft:rgba(245,158,11,0.18); --glow:rgba(245,158,11,0.48); }
+body.theme-blueprint { --bg:#030914; --top:#0b1d3a; --card:rgba(10,24,48,0.92); --c2:#061226; }
+body.theme-emerald   { --bg:#030b08; --top:#0c261c; --card:rgba(10,28,21,0.92); --c2:#061711; }
+body.theme-aurora    { --bg:#080510; --top:#1d1136; --card:rgba(20,14,38,0.92); --c2:#0e091c; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',sans-serif; transition:color .3s,border-color .3s,box-shadow .3s; }
+body { background:radial-gradient(circle at 72% 14%,var(--top) 0%,var(--bg) 62%); color:var(--ink); line-height:1.6; overflow-x:hidden; }
+.wash { position:fixed; top:-8%; right:2%; width:920px; height:920px; border-radius:50%; background:radial-gradient(circle,var(--soft) 0%,transparent 68%); filter:blur(75px); opacity:0; pointer-events:none; z-index:0; }
+body.on .wash { opacity:1; }
+.topbar { position:sticky; top:0; z-index:20; padding:1rem 5%; display:flex; justify-content:space-between; align-items:center; background:rgba(5,7,12,0.9); backdrop-filter:blur(16px); border-bottom:1px solid var(--bd); }
+.brand { display:flex; align-items:center; gap:.75rem; color:var(--ink); text-decoration:none; }
+.badge { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-weight:700; background:var(--soft); border:1.5px solid var(--lamp); color:var(--lamp); box-shadow:0 0 20px var(--glow); }
+.brand small { display:block; font-size:.65rem; letter-spacing:.15em; color:var(--lamp); font-weight:700; }
+nav { display:flex; align-items:center; gap:1.5rem; }
+nav a { color:var(--mut); text-decoration:none; font-weight:600; font-size:.9rem; }
+nav a:hover { color:var(--lamp); }
+.owner-btn { padding:.6rem 1.25rem; border-radius:999px; border:none; background:var(--lamp); color:#05070c; font-weight:800; cursor:pointer; box-shadow:0 0 22px var(--glow); }
+.hero { position:relative; z-index:1; padding:2.5rem 5%; display:grid; grid-template-columns:1.08fr .92fr; gap:3rem; align-items:center; min-height:calc(100vh - 76px); }
+.pill { display:inline-flex; padding:.38rem .95rem; border-radius:999px; background:var(--soft); border:1px solid var(--lamp); color:var(--lamp); font-size:.72rem; font-weight:800; letter-spacing:.14em; margin-bottom:.8rem; }
+.dev { font-family:'Cinzel',serif; font-size:1.15rem; font-weight:700; color:var(--lamp); margin-bottom:.45rem; }
+.hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(2.2rem,4vw,3.6rem); line-height:1.12; margin-bottom:1rem; }
+body.on .hero h1 { text-shadow:0 0 36px var(--soft); }
+.hero p { color:var(--mut); margin-bottom:1.5rem; max-width:590px; }
+.tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.8rem; }
+.tag { font-size:.75rem; font-weight:700; padding:.4rem .85rem; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--bd); }
+.acts { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+.btn { background:var(--lamp); color:#05070c; padding:.92rem 1.9rem; border-radius:12px; font-weight:800; text-decoration:none; border:none; cursor:pointer; box-shadow:0 10px 28px var(--glow); }
+.btn.full { width:100%; }
+.btn-s { border:1px solid var(--lamp); background:var(--soft); color:var(--lamp); padding:.92rem 1.9rem; border-radius:12px; font-weight:700; text-decoration:none; }
+.lamp-card { background:var(--card); border:1px solid var(--lamp); border-radius:26px; padding:1.3rem 1.5rem .8rem; box-shadow:0 30px 85px rgba(0,0,0,0.85),0 0 60px var(--soft); user-select:none; }
+.rgb-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:.7rem; border-bottom:1px solid var(--bd); }
+.rgb-top span { font-size:.74rem; font-weight:800; letter-spacing:.09em; color:var(--lamp); }
+.dots { display:flex; gap:.5rem; }
+.dot { width:18px; height:18px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+.dot.off { background:#1e2433; border-color:#475569; }
+.dot.active { border-color:#fff; transform:scale(1.25); }
+svg.scene { width:100%; height:auto; display:block; overflow:visible; }
+.cone,.pool,.motes { opacity:0; transition:opacity .35s; pointer-events:none; }
+body.on .cone, body.on .pool, body.on .motes { opacity:1; }
+.bulb { fill:#262c3a; }
+body.on .bulb { fill:#fff; filter:drop-shadow(0 0 20px var(--lamp)); }
+.j-fill { fill:#333b4d; }
+body.on .j-fill { fill:var(--lamp); }
+.j-stroke { stroke:#3c4457; }
+body.on .j-stroke { stroke:var(--lamp); }
+#cord-grab { cursor:grab; }
+#cord-grab:active { cursor:grabbing; }
+@keyframes moteF { 0%,100%{transform:translateY(0);opacity:.3} 50%{transform:translateY(-14px);opacity:.95} }
+.mote { fill:var(--lamp); animation:moteF 4s infinite; }
+
+@keyframes tailPlume { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(9deg)} }
+#persian-tail { transform-origin:56px 104px; animation:tailPlume 3.4s ease-in-out infinite; }
+@keyframes catBreathe { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.022)} }
+#persian-body { transform-origin:75px 115px; animation:catBreathe 3.2s ease-in-out infinite; }
+@keyframes earGrace { 0%,90%,100%{transform:rotate(0deg)} 95%{transform:rotate(-5deg)} }
+#ear-l { transform-origin:56px 26px; animation:earGrace 5s infinite; }
+@keyframes slowBlink { 0%,92%,100%{transform:scaleY(1)} 96%{transform:scaleY(0.08)} }
+.p-eye { fill:#34d399; transform-origin:center 32px; animation:slowBlink 4.2s infinite; }
+body.on .p-eye { fill:var(--lamp); filter:drop-shadow(0 0 6px var(--lamp)); }
+
+.sec { position:relative; z-index:1; padding:4.5rem 5%; }
+.head { text-align:center; max-width:720px; margin:0 auto 2.8rem; }
+.head h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.9rem,3.2vw,2.6rem); margin-bottom:.4rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:1.5rem; }
+.card { background:var(--card); border:1px solid var(--bd); border-radius:20px; padding:1.9rem 1.65rem; display:flex; flex-direction:column; justify-content:space-between; }
+.card:hover { transform:translateY(-6px); border-color:var(--lamp); }
+.tier { font-size:.7rem; font-weight:800; letter-spacing:.15em; color:var(--lamp); }
+.price { font-size:1.85rem; font-weight:800; margin:.45rem 0 .7rem; color:var(--lamp); }
+.desc { font-size:.9rem; color:var(--mut); margin-bottom:1.4rem; }
+.pick { width:100%; padding:.8rem; border-radius:11px; border:1px solid var(--lamp); background:var(--soft); color:var(--lamp); font-weight:700; cursor:pointer; }
+.pick:hover { background:var(--lamp); color:#05070c; }
+.bgrid { display:grid; grid-template-columns:.9fr 1.1fr; gap:2rem; }
+.panel { background:var(--card); border:1px solid var(--bd); border-radius:22px; padding:2rem; }
+.acc { background:var(--c2); border:1px solid var(--bd); padding:.85rem 1rem; border-radius:12px; margin-top:.8rem; }
+.acc span { display:block; font-size:.68rem; color:var(--mut); font-weight:700; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fld { margin-bottom:1rem; }
+.fld label { display:block; font-size:.8rem; color:var(--mut); margin-bottom:.35rem; }
+.fld input,.fld select,.fld textarea { width:100%; padding:.8rem 1rem; border-radius:11px; border:1px solid var(--bd); background:var(--c2); color:var(--ink); }
+.mbg { position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; padding:1.5rem; z-index:50; }
+.modal { background:#10131c; border:1px solid var(--lamp); border-radius:22px; padding:2rem; width:100%; max-width:820px; max-height:90vh; overflow-y:auto; }
+.tabs { display:flex; gap:.5rem; margin-bottom:1.2rem; flex-wrap:wrap; }
+.tbtn { padding:.48rem .9rem; border-radius:8px; border:1px solid var(--bd); background:var(--c2); color:var(--ink); cursor:pointer; font-weight:600; }
+.tbtn.active { background:var(--lamp); color:#05070c; }
+.epkg { background:var(--c2); border:1px solid var(--bd); border-radius:12px; padding:.8rem; margin-bottom:.7rem; }
+.erow { display:grid; grid-template-columns:.7fr 1.3fr .8fr auto; gap:.5rem; margin-bottom:.45rem; }
+.hidden { display:none !important; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; }
+th,td { padding:.7rem; text-align:left; border-bottom:1px solid var(--bd); }
+@media(max-width:900px){ .hero,.bgrid,.two,.erow{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="on">
+<div class="wash"></div>
+<header class="topbar">
+  <a href="#" class="brand"><span class="badge">BE</span><div><strong id="b-name">Waleed Khan Bazai Enterprise</strong><small>WEB PLATFORMS • ACCOUNTING • ANDROID &amp; WINDOWS STUDIO</small></div></a>
+  <nav><a href="#solutions">Quetta Rates</a><a href="#booking">Demand App</a><button type="button" class="owner-btn" id="open-owner">Owner Sign In</button></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="pill">QUETTA, PAKISTAN • WEB PLATFORMS • ACCOUNTING • ANDROID &amp; WINDOWS</div>
+    <div class="dev" id="h-dev">Waleed Khan Bazai • Founder &amp; Principal Software Architect • Quetta, Pakistan</div>
+    <h1 id="h-title">Modern web platforms, accounting suites, Android apps &amp; Windows software built to scale your business.</h1>
+    <p id="h-sub">Headquartered in Quetta, Pakistan. We craft high-speed web platforms, double-entry business accounting software, Android mobile applications, and Windows desktop suites with full SQL security.</p>
+    <div class="tags"><span class="tag">Modern Web Platforms</span><span class="tag">Accounting &amp; Stock ERPs</span><span class="tag">Android Mobile Apps</span><span class="tag">Windows Desktop Software</span></div>
+    <div class="acts"><a href="#booking" class="btn">Order / Demand Custom App</a><a href="#solutions" class="btn-s">View Quetta Market Rates</a></div>
+  </div>
+
+  <div class="lamp-card">
+    <div class="rgb-top">
+      <span id="rgb-txt">GRAB &amp; PULL CORD: 2700K WARM GOLD</span>
+      <div class="dots">
+        <button type="button" class="dot off" data-i="-1" title="Power Off"></button>
+        <button type="button" class="dot active" data-i="0" style="background:#f59e0b" title="2700K Warm Gold"></button>
+        <button type="button" class="dot" data-i="1" style="background:#06b6d4" title="Electric Cyan"></button>
+        <button type="button" class="dot" data-i="2" style="background:#10b981" title="Royal Emerald"></button>
+        <button type="button" class="dot" data-i="3" style="background:#a855f7" title="Amethyst Violet"></button>
+        <button type="button" class="dot" data-i="4" style="background:#f43f5e" title="Crimson Rose"></button>
+        <button type="button" class="dot" data-i="5" style="background:#3b82f6" title="Sapphire Blue"></button>
+      </div>
+    </div>
+
+    <svg class="scene" viewBox="0 0 530 390">
+      <defs>
+        <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--lamp)" stop-opacity="0.72"/><stop offset="100%" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>
+        <radialGradient id="poolG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--lamp)" stop-opacity="0.65"/><stop offset="100%" stop-color="var(--lamp)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="silkFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+        <linearGradient id="chestRuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f1f5f9"/></linearGradient>
+      </defs>
+
+      <ellipse class="pool" cx="285" cy="346" rx="210" ry="26" fill="url(#poolG)" />
+      <line x1="16" y1="346" x2="514" y2="346" stroke="#2d3548" stroke-width="2.5" />
+      <polygon class="cone" points="212,122 368,122 475,346 95,346" fill="url(#beamG)" />
+
+      <g class="motes">
+        <circle class="mote" cx="235" cy="185" r="2.2" /><circle class="mote" cx="315" cy="210" r="2.5" />
+        <circle class="mote" cx="265" cy="248" r="1.9" /><circle class="mote" cx="345" cy="272" r="2.3" />
+      </g>
+
+      <ellipse cx="446" cy="346" rx="56" ry="11" fill="#0b0e16" stroke="#3b4459" stroke-width="1.6" />
+      <line x1="442" y1="330" x2="492" y2="212" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+      <line x1="492" y1="208" x2="364" y2="82" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+      <circle cx="496" cy="209" r="12" fill="#131722" stroke="#4e5975" stroke-width="2" />
+      <path class="bulb" d="M274,120 C274,144 306,144 306,120 Z" />
+      <path d="M210,122 C210,54 370,54 370,122 Z" fill="#1e2433" stroke="#4e5975" stroke-width="2.2" />
+      <ellipse cx="290" cy="122" rx="80" ry="15" fill="none" class="j-stroke" stroke-width="2.2" />
+
+      <g id="cord-grab" title="Grab and pull down to change lamp color">
+        <rect x="325" y="120" width="54" height="190" fill="transparent" />
+        <line id="cord-line" x1="352" y1="122" x2="352" y2="232" class="j-stroke" stroke-width="2.6" stroke-dasharray="4 2" />
+        <g id="cord-handle"><rect x="343" y="232" width="18" height="28" rx="9" fill="#131722" class="j-stroke" stroke-width="2.2" /><circle cx="352" cy="246" r="4.5" class="j-fill" /></g>
+      </g>
+
+      <!-- Realistic White Persian Beauty Cat Sitting & Waiting Gracefully Inside Spotlight -->
+      <g id="desk-cat" transform="translate(155, 226)">
+        <ellipse cx="75" cy="120" rx="44" ry="6" fill="rgba(0,0,0,0.5)" />
+        <path id="persian-tail" d="M54,106 C22,108 14,76 32,66 C42,60 46,72 36,80 C28,86 38,112 72,115" fill="none" stroke="url(#silkFur)" stroke-width="14" stroke-linecap="round" />
+        <g id="persian-body">
+          <path d="M50,116 C44,92 50,58 64,46 L88,46 C102,58 106,92 100,116 Z" fill="url(#silkFur)" />
+          <path d="M60,46 Q76,78 92,46 Q84,66 76,68 Q68,66 60,46 Z" fill="url(#chestRuff)" />
+          <rect x="64" y="84" width="10" height="33" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8" />
+          <rect x="78" y="84" width="10" height="33" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8" />
+          <path d="M61,45 Q76,52 91,45" fill="none" class="j-stroke" stroke-width="4" stroke-linecap="round" />
+          <circle cx="76" cy="51" r="3.5" class="j-fill" />
+        </g>
+        <g transform="translate(46, 6)">
+          <g id="ear-l">
+            <path d="M12,24 L8,4 L26,15 Z" fill="url(#silkFur)" />
+            <path d="M13,21 L11,8 L22,15 Z" fill="#fbcfe8" />
+          </g>
+          <path d="M34,15 L52,4 L48,24 Z" fill="url(#silkFur)" />
+          <path d="M38,15 L49,8 L47,21 Z" fill="#fbcfe8" />
+          <ellipse cx="30" cy="28" rx="22" ry="18" fill="url(#silkFur)" />
+          <ellipse cx="22" cy="34" rx="11" ry="8" fill="#ffffff" />
+          <ellipse cx="38" cy="34" rx="11" ry="8" fill="#ffffff" />
+          <ellipse class="p-eye" cx="21" cy="27" rx="4.4" ry="4.8" />
+          <ellipse class="p-eye" cx="39" cy="27" rx="4.4" ry="4.8" />
+          <circle cx="21" cy="27" r="2.1" fill="#090c13" />
+          <circle cx="39" cy="27" r="2.1" fill="#090c13" />
+          <circle cx="22.4" cy="25.2" r="1.4" fill="#ffffff" />
+          <circle cx="40.4" cy="25.2" r="1.4" fill="#ffffff" />
+          <polygon points="27.5,32 32.5,32 30,35" fill="#f472b6" />
+          <path d="M26,36.5 Q28,38.5 30,36.5 Q32,38.5 34,36.5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" />
+          <line x1="12" y1="33" x2="-4" y2="30" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" />
+          <line x1="12" y1="36" x2="-4" y2="37" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" />
+          <line x1="48" y1="33" x2="64" y2="30" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" />
+          <line x1="48" y1="36" x2="64" y2="37" stroke="#cbd5e1" stroke-width="0.9" stroke-linecap="round" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="solutions">
+  <div class="head"><span class="pill">2026 QUETTA &amp; PAKISTAN MARKET RATES</span><h2>Web Platforms, Accounting ERPs, Android &amp; Windows Packages</h2></div>
+  <div class="grid" id="pkg-grid"></div>
+</section>
+
+<section class="sec" id="booking">
+  <div class="bgrid">
+    <div class="panel">
+      <span class="pill">OFFICIAL BANK ACCOUNTS</span><h3>Direct Payment &amp; Contact</h3>
+      <div class="acc"><span>ACCOUNT TITLE</span><strong id="a-title">Waleed Khan Bazai</strong></div>
+      <div class="acc"><span>FAYSAL BANK ACCOUNT / IBAN</span><strong id="a-faysal" style="color:var(--lamp)">Loading...</strong></div>
+      <div class="acc"><span>UBL BANK ACCOUNT / IBAN</span><strong id="a-ubl" style="color:var(--lamp)">Loading...</strong></div>
+      <div class="acc"><span>DIRECT WHATSAPP</span><strong id="a-wa">+92 300 0000000</strong></div>
+    </div>
+    <form id="order-form" class="panel">
+      <h3 style="margin-bottom:1rem">Order Software / Demand Custom Application</h3>
+      <div class="two"><div class="fld"><label>Your Name</label><input id="c-name" required /></div><div class="fld"><label>WhatsApp Number</label><input id="c-phone" required /></div></div>
+      <div class="fld"><label>Select Package</label><select id="c-pkg"></select></div>
+      <div class="fld"><label>Project Description (Web, Accounting, Android, or Windows)</label><textarea id="c-notes" rows="3" required></textarea></div>
+      <button type="submit" class="btn full">Submit Order / Application Demand</button>
+      <div id="o-msg" style="margin-top:.8rem;font-weight:700;text-align:center"></div>
+    </form>
+  </div>
+</section>
+
+<div class="mbg hidden" id="modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:1rem"><h3>Owner Control Studio (Edit Anything Live)</h3><button type="button" id="close-owner" style="background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer">×</button></div>
+    <form id="login-form">
+      <div class="fld"><label>Owner Email</label><input type="email" id="o-email" value="waleed@bazai.dev" required /></div>
+      <div class="fld"><label>Password (Default: Waleed@786)</label><input type="password" id="o-pass" required /></div>
+      <button type="submit" class="btn full">Sign In to Studio</button><div id="l-msg" style="margin-top:.7rem;color:#f87171"></div>
+    </form>
+    <div id="cms-box" class="hidden">
+      <div class="tabs">
+        <button type="button" class="tbtn active" data-t="edit">Edit Banks, Text &amp; Prices</button>
+        <button type="button" class="tbtn" data-t="design">Theme &amp; Cat Toggle</button>
+        <button type="button" class="tbtn" data-t="add">+ Add Package</button>
+        <button type="button" class="tbtn" data-t="orders">Client Orders</button>
+        <button type="button" class="tbtn" id="logout-btn" style="margin-left:auto;color:#fda4af">Sign Out</button>
+      </div>
+      <form id="edit-form">
+        <div class="two"><div class="fld"><label>Brand Name</label><input id="e-brand" /></div><div class="fld"><label>Developer Tagline</label><input id="e-dev" /></div></div>
+        <div class="fld"><label>Hero Headline</label><input id="e-headline" /></div>
+        <div class="fld"><label>Hero Subtext</label><textarea id="e-subtext" rows="2"></textarea></div>
+        <div class="two"><div class="fld"><label>Account Title</label><input id="e-title" /></div><div class="fld"><label>WhatsApp Number</label><input id="e-wa" /></div></div>
+        <div class="two"><div class="fld"><label>Faysal Bank Account / IBAN</label><input id="e-faysal" /></div><div class="fld"><label>UBL Bank Account / IBAN</label><input id="e-ubl" /></div></div>
+        <div class="fld"><label>New Owner Password (Optional)</label><input type="password" id="e-pw" placeholder="Leave blank to keep current" /></div>
+        <h4 style="margin:.8rem 0 .5rem;color:var(--lamp)">Edit Quetta Packages &amp; Prices (PKR)</h4>
+        <div id="e-pkgs"></div>
+        <button type="submit" class="btn full">Save &amp; Publish Live</button><div id="e-msg" style="margin-top:.7rem;color:#34d399;font-weight:700"></div>
+      </form>
+      <form id="design-form" class="hidden">
+        <div class="two">
+          <div class="fld"><label>Studio Color Theme</label><select id="d-theme"><option value="obsidian">Obsidian Dark Studio</option><option value="blueprint">Cyber Navy Blueprint</option><option value="emerald">Royal Emerald Executive</option><option value="aurora">Midnight Violet Aurora</option></select></div>
+          <div class="fld"><label>Studio Cat Display</label><select id="d-cat"><option value="cat">Show Persian Beauty Cat</option><option value="none">Hide Cat (Lamp Only)</option></select></div>
+        </div>
+        <button type="submit" class="btn full">Save Theme &amp; Cat Setting</button><div id="d-msg" style="margin-top:.7rem;color:#34d399;font-weight:700"></div>
+      </form>
+      <form id="add-pkg-form" class="hidden">
+        <div class="two"><div class="fld"><label>Category Tag</label><input id="n-tier" required /></div><div class="fld"><label>Price (PKR)</label><input type="number" id="n-price" required /></div></div>
+        <div class="fld"><label>Package Title</label><input id="n-title" required /></div>
+        <div class="fld"><label>Description</label><textarea id="n-desc" rows="2" required></textarea></div>
+        <button type="submit" class="btn full">Add Package to Website</button>
+      </form>
+      <div id="orders-view" class="hidden"><table><thead><tr><th>ID</th><th>Client</th><th>Phone</th><th>Package</th><th>Notes</th></tr></thead><tbody id="o-tbody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const RGB = [
+  { hex:'#f59e0b', soft:'rgba(245,158,11,0.18)', glow:'rgba(245,158,11,0.48)', name:'2700K WARM GOLD' },
+  { hex:'#06b6d4', soft:'rgba(6,182,212,0.18)', glow:'rgba(6,182,212,0.48)', name:'ELECTRIC CYAN' },
+  { hex:'#10b981', soft:'rgba(16,185,129,0.18)', glow:'rgba(16,185,129,0.48)', name:'ROYAL EMERALD' },
+  { hex:'#a855f7', soft:'rgba(168,85,247,0.18)', glow:'rgba(168,85,247,0.48)', name:'AMETHYST VIOLET' },
+  { hex:'#f43f5e', soft:'rgba(244,63,94,0.18)', glow:'rgba(244,63,94,0.48)', name:'CRIMSON ROSE' },
+  { hex:'#3b82f6', soft:'rgba(59,130,246,0.18)', glow:'rgba(59,130,246,0.48)', name:'SAPPHIRE BLUE' }
+];
+let idx = 0, state = { settings:{}, packages:[] };
+
+function setLamp(n) {
+  idx = n;
+  const on = n >= 0;
+  document.body.classList.toggle('on', on);
+  document.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.i) === n));
+  if (!on) { document.getElementById('rgb-txt').textContent = 'GRAB & PULL CORD: STANDBY'; return; }
+  const c = RGB[n] || RGB[0];
+  document.documentElement.style.setProperty('--lamp', c.hex);
+  document.documentElement.style.setProperty('--soft', c.soft);
+  document.documentElement.style.setProperty('--glow', c.glow);
+  document.getElementById('rgb-txt').textContent = 'STUDIO RGB: ' + c.name;
+}
+
+const cord = document.getElementById('cord-grab');
+let drag = false, sy = 0, dy = 0;
+cord.onpointerdown = e => { drag = true; sy = e.clientY; cord.setPointerCapture(e.pointerId); };
+window.onpointermove = e => { if (!drag) return; dy = Math.max(0, Math.min(54, e.clientY - sy)); document.getElementById('cord-line').setAttribute('y2', 232 + dy); document.getElementById('cord-handle').setAttribute('transform', 'translate(0,' + dy + ')'); };
+window.onpointerup = () => { if (!drag) return; drag = false; setLamp(idx + 1 >= RGB.length ? -1 : idx + 1); document.getElementById('cord-line').setAttribute('y2', 232); document.getElementById('cord-handle').setAttribute('transform', 'translate(0,0)'); };
+document.querySelectorAll('.dot').forEach(d => d.onclick = () => setLamp(Number(d.dataset.i)));
+
+async function loadData() {
+  const r = await fetch('/api/bootstrap');
+  state = await r.json();
+  const s = state.settings;
+  document.getElementById('b-name').textContent = s.brand_name;
+  document.getElementById('h-dev').textContent = s.dev_title;
+  document.getElementById('h-title').textContent = s.hero_headline;
+  document.getElementById('h-sub').textContent = s.hero_subtext;
+  document.getElementById('a-title').textContent = s.account_title;
+  document.getElementById('a-faysal').textContent = s.faysal_account;
+  document.getElementById('a-ubl').textContent = s.ubl_account;
+  document.getElementById('a-wa').textContent = s.whatsapp;
+
+  document.body.classList.remove('theme-obsidian','theme-blueprint','theme-emerald','theme-aurora');
+  document.body.classList.add('theme-' + (s.design_theme || 'obsidian'));
+  document.getElementById('desk-cat').classList.toggle('hidden', s.desk_companion === 'none');
+
+  const grid = document.getElementById('pkg-grid'), sel = document.getElementById('c-pkg');
+  grid.innerHTML = ''; sel.innerHTML = '';
+  state.packages.forEach(p => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div><span class="tier">' + p.tier + '</span><h3>' + p.title + '</h3><div class="price">PKR ' + Number(p.price).toLocaleString() + '</div><p class="desc">' + p.description + '</p></div><button type="button" class="pick">Select ' + p.title + '</button>';
+    d.querySelector('.pick').onclick = () => { sel.value = p.id; document.getElementById('booking').scrollIntoView({ behavior:'smooth' }); };
+    grid.appendChild(d);
+    const o = document.createElement('option'); o.value = p.id; o.textContent = p.title + ' — PKR ' + Number(p.price).toLocaleString(); sel.appendChild(o);
+  });
+  const co = document.createElement('option'); co.value = 'custom'; co.textContent = 'Custom Application Demand'; sel.appendChild(co);
+  if (state.is_owner) openCMS();
+}
+
+document.getElementById('order-form').onsubmit = async e => {
+  e.preventDefault();
+  const p = state.packages.find(x => x.id === Number(document.getElementById('c-pkg').value));
+  const r = await fetch('/api/order', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ client_name:document.getElementById('c-name').value, phone:document.getElementById('c-phone').value, package_title:p?p.title:'Custom Demand', total_pkr:p?p.price:0, notes:document.getElementById('c-notes').value }) });
+  const d = await r.json(); document.getElementById('o-msg').textContent = d.message; if (d.ok) e.target.reset();
+};
+
+document.getElementById('open-owner').onclick = () => document.getElementById('modal').classList.remove('hidden');
+document.getElementById('close-owner').onclick = () => document.getElementById('modal').classList.add('hidden');
+document.getElementById('login-form').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/owner/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ email:document.getElementById('o-email').value, password:document.getElementById('o-pass').value }) });
+  const d = await r.json(); if (d.ok) openCMS(); else document.getElementById('l-msg').textContent = d.message;
+};
+
+async function openCMS() {
+  document.getElementById('login-form').classList.add('hidden'); document.getElementById('cms-box').classList.remove('hidden');
+  const s = state.settings;
+  document.getElementById('e-brand').value = s.brand_name; document.getElementById('e-dev').value = s.dev_title;
+  document.getElementById('e-headline').value = s.hero_headline; document.getElementById('e-subtext').value = s.hero_subtext;
+  document.getElementById('e-title').value = s.account_title; document.getElementById('e-wa').value = s.whatsapp;
+  document.getElementById('e-faysal').value = s.faysal_account; document.getElementById('e-ubl').value = s.ubl_account;
+  document.getElementById('d-theme').value = s.design_theme || 'obsidian'; document.getElementById('d-cat').value = s.desk_companion || 'cat';
+
+  const box = document.getElementById('e-pkgs'); box.innerHTML = '';
+  state.packages.forEach(p => {
+    const el = document.createElement('div'); el.className = 'epkg'; el.dataset.id = p.id;
+    el.innerHTML = '<div class="erow"><input class="ptier"/><input class="pt"/><input type="number" class="pp"/><button type="button" style="background:#3f1d24;color:#fda4af;border:none;border-radius:6px;padding:0 .7rem;cursor:pointer">×</button></div><input class="pd" style="width:100%;padding:.5rem;background:var(--bg);color:#fff;border:1px solid var(--bd);border-radius:8px"/>';
+    el.querySelector('.ptier').value = p.tier; el.querySelector('.pt').value = p.title; el.querySelector('.pp').value = p.price; el.querySelector('.pd').value = p.description;
+    el.querySelector('button').onclick = async () => { await fetch('/api/owner/package/delete/' + p.id, { method:'POST' }); loadData(); };
+    box.appendChild(el);
+  });
+  const r = await fetch('/api/owner/dashboard'), d = await r.json();
+  document.getElementById('o-tbody').innerHTML = d.orders.map(o => '<tr><td>#' + o.id + '</td><td>' + o.client_name + '</td><td>' + o.phone + '</td><td>' + o.package_title + '</td><td>' + o.notes + '</td></tr>').join('');
+}
+
+document.getElementById('edit-form').onsubmit = async e => {
+  e.preventDefault();
+  const pkgs = Array.from(document.querySelectorAll('.epkg')).map(r => ({ id:Number(r.dataset.id), tier:r.querySelector('.ptier').value, title:r.querySelector('.pt').value, price:Number(r.querySelector('.pp').value), description:r.querySelector('.pd').value }));
+  const r = await fetch('/api/owner/update', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ brand_name:document.getElementById('e-brand').value, dev_title:document.getElementById('e-dev').value, hero_headline:document.getElementById('e-headline').value, hero_subtext:document.getElementById('e-subtext').value, account_title:document.getElementById('e-title').value, faysal_account:document.getElementById('e-faysal').value, ubl_account:document.getElementById('e-ubl').value, whatsapp:document.getElementById('e-wa').value, new_password:document.getElementById('e-pw').value, packages:pkgs }) });
+  const d = await r.json(); document.getElementById('e-msg').textContent = d.message; loadData();
+};
+
+document.getElementById('design-form').onsubmit = async e => {
+  e.preventDefault();
+  await fetch('/api/owner/update', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ design_theme:document.getElementById('d-theme').value, desk_companion:document.getElementById('d-cat').value }) });
+  document.getElementById('d-msg').textContent = 'Design updated live!'; loadData();
+};
+
+document.getElementById('add-pkg-form').onsubmit = async e => {
+  e.preventDefault();
+  await fetch('/api/owner/package/add', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ tier:document.getElementById('n-tier').value, title:document.getElementById('n-title').value, price:Number(document.getElementById('n-price').value), description:document.getElementById('n-desc').value }) });
+  e.target.reset(); loadData();
+};
+
+document.querySelectorAll('.tbtn[data-t]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tbtn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  document.getElementById('edit-form').classList.toggle('hidden', b.dataset.t !== 'edit');
+  document.getElementById('design-form').classList.toggle('hidden', b.dataset.t !== 'design');
+  document.getElementById('add-pkg-form').classList.toggle('hidden', b.dataset.t !== 'add');
+  document.getElementById('orders-view').classList.toggle('hidden', b.dataset.t !== 'orders');
+});
+document.getElementById('logout-btn').onclick = async () => { await fetch('/api/owner/logout', { method:'POST' }); location.reload(); };
+loadData();
+</script>
+</body>
+</html>
